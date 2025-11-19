@@ -43,13 +43,13 @@ public class OrderConsumerService {
             log.info("Received order: {} - Product: {} - Price: ${} - Partition: {} - Offset: {}",
                     order.getOrderId().toString(), order.getProduct().toString(), order.getPrice(), partition, offset);
 
-            // Process the order
+            
             processOrder(order);
 
-            // Update aggregation
+            
             aggregationService.addPrice(order.getPrice());
 
-            // Acknowledge successful processing
+            
             acknowledgment.acknowledge();
 
             log.info("Order processed successfully: {}", order.getOrderId().toString());
@@ -86,11 +86,11 @@ public class OrderConsumerService {
     }
 
     private void processOrder(Order order) throws Exception {
-        // Process order with real business logic
+       
         log.debug("Processing order: {} - Product: {} - Price: ${}",
                 order.getOrderId(), order.getProduct(), order.getPrice());
 
-        // Validate order data
+        
         if (order.getOrderId() == null || order.getOrderId().toString().isEmpty()) {
             throw new IllegalArgumentException("Order ID cannot be empty");
         }
@@ -101,8 +101,7 @@ public class OrderConsumerService {
             throw new IllegalArgumentException("Price must be greater than zero");
         }
 
-        // Add your business logic here
-        // e.g., update inventory, process payment, send notifications, etc.
+        
         log.info("Order validated and processed: {}", order.getOrderId());
     }
 
@@ -111,7 +110,7 @@ public class OrderConsumerService {
         final int finalRetryCount = retryCount;
 
         if (retryCount < maxRetryAttempts) {
-            // Send to retry topic
+            
             log.warn("Sending order {} to retry topic (attempt {})", order.getOrderId(), retryCount);
             kafkaTemplate.send(retryTopic, order.getOrderId().toString(), order)
                     .whenComplete((result, ex) -> {
@@ -121,12 +120,12 @@ public class OrderConsumerService {
                         }
                     });
         } else {
-            // Send to DLQ after max retries exceeded
+            
             log.error("Max retry attempts exceeded for order: {}. Sending to DLQ", order.getOrderId());
             sendToDLQ(order, retryCount, "Max retry attempts exceeded");
         }
 
-        // Acknowledge the message to prevent reprocessing
+        
         acknowledgment.acknowledge();
     }
 

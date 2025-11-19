@@ -50,11 +50,7 @@ public class DLQConsumerService {
                 offset
         ));
 
-        // In production, you might want to:
-        // 1. Store in a database for manual review
-        // 2. Send alert to monitoring system
-        // 3. Trigger manual intervention workflow
-        // 4. Log to external monitoring service
+        
 
         acknowledgment.acknowledge();
     }

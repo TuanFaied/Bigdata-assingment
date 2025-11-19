@@ -25,10 +25,7 @@ public class PriceAggregationService {
     @Getter
     private volatile double maxPrice = Double.MIN_VALUE;
 
-    /**
-     * Adds a new price and updates the running average
-     * Formula: new_avg = (old_avg * count + new_price) / (count + 1)
-     */
+    
     public synchronized void addPrice(float price) {
         int currentCount = totalOrders.get();
         double currentSum = totalSum.get();
